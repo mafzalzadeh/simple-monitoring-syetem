@@ -1,0 +1,47 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alert_rules.yml"
+
+scrape_configs:
+  - job_name: "service1"
+    static_configs:
+      - targets: ["service1:3001"]
+    metrics_path: "/metrics"
+
+  - job_name: "service2"
+    static_configs:
+      - targets: ["service2:3002"]
+    metrics_path: "/metrics"
+
+  # ── service3: EXTERNAL — probed via Blackbox Exporter (no /metrics endpoint) ──
+  - job_name: "blackbox-service3"
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://service3:3003/health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  # ── service4: Python / FastAPI — standard /metrics endpoint ───────────────
+  - job_name: "service4"
+    static_configs:
+      - targets: ["service4:3004"]
+    metrics_path: "/metrics"
+
+  # ── service5: Java / Spring Boot — Micrometer via /actuator/prometheus ────
+  - job_name: "service5"
+    static_configs:
+      - targets: ["service5:3005"]
+    metrics_path: "/actuator/prometheus"
+
+

@@ -1,0 +1,173 @@
+version: "3.9"
+
+networks:
+  monitoring:
+    driver: bridge
+
+services:
+
+  # ── Microservice 1 ─────────────────────────────────────────────────────
+  service1:
+    build: ./service1
+    container_name: service1
+    ports:
+      - "3001:3001"
+    environment:
+      - SERVICE2_URL=http://service2:3002
+      - SERVICE3_URL=http://service3:3003
+      - SERVICE4_URL=http://service4:3004
+    networks:
+      - monitoring
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── Microservice 2 ─────────────────────────────────────────────────────
+  service2:
+    build: ./service2
+    container_name: service2
+    ports:
+      - "3002:3002"
+    networks:
+      - monitoring
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── Microservice 3 (EXTERNAL simulation) ──────────────────────────────
+  # Intentionally has NO /metrics endpoint — monitored via Blackbox Exporter.
+  service3:
+    build: ./service3
+    container_name: service3
+    ports:
+      - "3003:3003"
+    networks:
+      - monitoring
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3003/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── Blackbox Exporter (probes service3 via HTTP) ───────────────────────
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.24.0
+    container_name: blackbox-exporter
+    ports:
+      - "9115:9115"
+    volumes:
+      - ./prometheus/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+    networks:
+      - monitoring
+    restart: unless-stopped
+
+  # ── Microservice 4 — Python / FastAPI ─────────────────────────────────
+  service4:
+    build: ./service4
+    container_name: service4
+    ports:
+      - "3004:3004"
+    environment:
+      - SERVICE5_URL=http://service5:3005
+    networks:
+      - monitoring
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:3004/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ── Microservice 5 — Java / Spring Boot ───────────────────────────────
+  # Metrics at /actuator/prometheus (Micrometer).
+  # Also emits http_requests_total via MetricsConfig interceptor so all
+  # existing Grafana panels cover service5 automatically.
+  service5:
+    build: ./service5
+    container_name: service5
+    ports:
+      - "3005:3005"
+    networks:
+      - monitoring
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3005/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # ── Traffic generator (auto-cycles error rates for the demo) ───────────
+  traffic-generator:
+    build: ./traffic-generator
+    container_name: traffic-generator
+    environment:
+      - SERVICE1_URL=http://service1:3001
+      - SERVICE2_URL=http://service2:3002
+      - SERVICE3_URL=http://service3:3003
+      - SERVICE4_URL=http://service4:3004
+      - SERVICE5_URL=http://service5:3005
+    networks:
+      - monitoring
+    depends_on:
+      - service1
+      - service2
+      - service3
+      - service4
+      - service5
+    restart: unless-stopped
+
+  # ── Prometheus ─────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.51.2
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+      - "--web.enable-admin-api"
+    networks:
+      - monitoring
+    restart: unless-stopped
+
+  # ── Grafana ────────────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - monitoring
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+
+

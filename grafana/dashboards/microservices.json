@@ -1,0 +1,768 @@
+{
+  "title": "Microservices Monitoring Dashboard",
+  "uid": "ms-monitoring-v1",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "timezone": "browser",
+  "graphTooltip": 1,
+  "tags": ["demo", "microservices", "monitoring"],
+  "annotations": { "list": [] },
+  "links": [],
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Service 1  (Node.js)",
+      "gridPos": { "x": 0, "y": 0, "w": 4, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A", "instant": true,
+        "expr": "up{job=\"service1\"}",
+        "legendFormat": "service1"
+      }],
+      "options": {
+        "colorMode": "background", "graphMode": "none",
+        "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{
+            "type": "value",
+            "options": {
+              "0": { "color": "red",   "text": "⬤  DOWN", "index": 0 },
+              "1": { "color": "green", "text": "⬤  UP",   "index": 1 }
+            }
+          }],
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",   "value": null },
+            { "color": "green", "value": 1    }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 2, "type": "stat", "title": "Service 2  (Node.js)",
+      "gridPos": { "x": 4, "y": 0, "w": 4, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A", "instant": true,
+        "expr": "up{job=\"service2\"}",
+        "legendFormat": "service2"
+      }],
+      "options": {
+        "colorMode": "background", "graphMode": "none",
+        "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{
+            "type": "value",
+            "options": {
+              "0": { "color": "red",   "text": "⬤  DOWN", "index": 0 },
+              "1": { "color": "green", "text": "⬤  UP",   "index": 1 }
+            }
+          }],
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",   "value": null },
+            { "color": "green", "value": 1    }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 27, "type": "stat", "title": "Service 4  (🐍 Python)",
+      "gridPos": { "x": 8, "y": 0, "w": 4, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "instant": true, "expr": "up{job=\"service4\"}", "legendFormat": "service4" }],
+      "options": {
+        "colorMode": "background", "graphMode": "none",
+        "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{ "type": "value", "options": {
+            "0": { "color": "red",   "text": "⬤  DOWN", "index": 0 },
+            "1": { "color": "green", "text": "⬤  UP",   "index": 1 }
+          }}],
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",   "value": null },
+            { "color": "green", "value": 1    }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 28, "type": "stat", "title": "Service 5  (☕ Spring Boot)",
+      "gridPos": { "x": 12, "y": 0, "w": 4, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "instant": true, "expr": "up{job=\"service5\"}", "legendFormat": "service5" }],
+      "options": {
+        "colorMode": "background", "graphMode": "none",
+        "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{ "type": "value", "options": {
+            "0": { "color": "red",   "text": "⬤  DOWN", "index": 0 },
+            "1": { "color": "green", "text": "⬤  UP",   "index": 1 }
+          }}],
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",   "value": null },
+            { "color": "green", "value": 1    }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 3, "type": "stat", "title": "Total Requests / min",
+      "gridPos": { "x": 16, "y": 0, "w": 4, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A",
+        "expr": "sum(rate(http_requests_total[1m])) * 60",
+        "legendFormat": "req/min"
+      }],
+      "options": {
+        "colorMode": "value", "graphMode": "area",
+        "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1, "unit": "short",
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "blue", "value": null }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 4, "type": "stat", "title": "Overall Error Rate",
+      "gridPos": { "x": 20, "y": 0, "w": 4, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A",
+        "expr": "sum(rate(http_requests_total{status_code=~\"5..\"}[2m])) / sum(rate(http_requests_total[2m])) * 100",
+        "legendFormat": "error %"
+      }],
+      "options": {
+        "colorMode": "background", "graphMode": "area",
+        "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1, "unit": "percent",
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green",  "value": null },
+            { "color": "yellow", "value": 40   },
+            { "color": "red",    "value": 60   }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "🚨 Error Rate per Service  —  Alert Threshold: 60%",
+      "gridPos": { "x": 0, "y": 4, "w": 16, "h": 10 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service) (rate(http_requests_total{status_code=~\"5..\"}[2m])) / sum by (service) (rate(http_requests_total[2m])) * 100",
+          "legendFormat": "{{service}}"
+        }
+      ],
+      "options": {
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": {
+          "showLegend": true, "displayMode": "table", "placement": "bottom",
+          "calcs": ["lastNotNull", "max", "mean"]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100, "decimals": 1,
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "drawStyle": "line", "lineWidth": 2, "fillOpacity": 12,
+            "lineInterpolation": "smooth", "showPoints": "never",
+            "spanNulls": false, "gradientMode": "none",
+            "stacking": { "mode": "none", "group": "A" },
+            "thresholdsStyle": { "mode": "line" }
+          },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green",  "value": null },
+            { "color": "yellow", "value": 40   },
+            { "color": "red",    "value": 60   }
+          ]}
+        },
+        "overrides": []
+      }
+    },
+
+    {
+      "id": 6, "type": "gauge", "title": "Current Error Rate",
+      "gridPos": { "x": 16, "y": 4, "w": 8, "h": 10 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service) (rate(http_requests_total{status_code=~\"5..\"}[2m])) / sum by (service) (rate(http_requests_total[2m])) * 100",
+          "legendFormat": "{{service}}"
+        }
+      ],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "orientation": "auto",
+        "showThresholdLabels": true, "showThresholdMarkers": true,
+        "minVizHeight": 75, "minVizWidth": 75
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100, "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green",  "value": null },
+            { "color": "yellow", "value": 40   },
+            { "color": "red",    "value": 60   }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 7, "type": "timeseries", "title": "Request Rate (req/s)",
+      "gridPos": { "x": 0, "y": 14, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum by (service) (rate(http_requests_total[1m]))", "legendFormat": "{{service}}" }
+      ],
+      "options": {
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": { "showLegend": true, "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"] }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10,
+            "showPoints": "never", "spanNulls": false,
+            "stacking": { "mode": "none", "group": "A" }
+          }
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 8, "type": "timeseries", "title": "P95 Latency (ms)",
+      "gridPos": { "x": 12, "y": 14, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (service, le) (rate(http_request_duration_seconds_bucket[5m]))) * 1000",
+          "legendFormat": "{{service}} p95"
+        }
+      ],
+      "options": {
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": { "showLegend": true, "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean", "max"] }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10,
+            "showPoints": "never", "spanNulls": false,
+            "stacking": { "mode": "none", "group": "A" }
+          }
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 9, "type": "text", "title": "",
+      "gridPos": { "x": 0, "y": 22, "w": 24, "h": 4 },
+      "transparent": true,
+      "options": {
+        "mode": "markdown",
+        "content": "## 🔗 Service Dependency Map\n\n```\n                    service1  :3001  (Node.js API Gateway)\n                         │\n         ┌───────────────┼───────────────────────┐\n         ▼               ▼                       ▼\n  service2 :3002   service3 :3003         service4 :3004\n  Node.js          Node.js                Python / FastAPI\n  INTERNAL         EXTERNAL               INTERNAL\n  /metrics         NO /metrics            /metrics\n  (prom-client)    (Blackbox probe)       (prometheus_client)\n                                               │\n                                               ▼\n                                         service5 :3005\n                                         Java / Spring Boot\n                                         INTERNAL\n                                         /actuator/prometheus\n                                         (Micrometer)\n```\n**Panels below** show each service's health **individually** AND as **downstream dependencies** — separately tracked per call direction."
+      }
+    },
+
+    {
+      "id": 10, "type": "timeseries",
+      "title": "Downstream Calls: service1 → service2  (success vs error)",
+      "gridPos": { "x": 0, "y": 26, "w": 14, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(downstream_calls_total{source=\"service1\",target=\"service2\",status=\"success\"}[1m]))",
+          "legendFormat": "success"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(downstream_calls_total{source=\"service1\",target=\"service2\",status=\"error\"}[1m]))",
+          "legendFormat": "error"
+        }
+      ],
+      "options": {
+        "tooltip": { "mode": "multi", "sort": "none" },
+        "legend": { "showLegend": true, "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"] }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "drawStyle": "bars", "fillOpacity": 80, "lineWidth": 1,
+            "showPoints": "never", "spanNulls": false,
+            "stacking": { "mode": "normal", "group": "A" }
+          }
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "success" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } }] },
+          { "matcher": { "id": "byName", "options": "error" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }] }
+        ]
+      }
+    },
+
+    {
+      "id": 11, "type": "gauge",
+      "title": "Downstream Success Rate: service1 → service2",
+      "gridPos": { "x": 14, "y": 26, "w": 10, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A",
+        "expr": "sum(rate(downstream_calls_total{source=\"service1\",target=\"service2\",status=\"success\"}[2m])) / sum(rate(downstream_calls_total{source=\"service1\",target=\"service2\"}[2m])) * 100",
+        "legendFormat": "service1 → service2"
+      }],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "orientation": "auto",
+        "showThresholdLabels": true, "showThresholdMarkers": true,
+        "minVizHeight": 75, "minVizWidth": 75
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100, "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",    "value": null },
+            { "color": "yellow", "value": 60   },
+            { "color": "green",  "value": 80   }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 12, "type": "table",
+      "title": "🔔 Firing Alerts",
+      "gridPos": { "x": 0, "y": 34, "w": 24, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A", "instant": true,
+        "expr": "ALERTS{alertstate=\"firing\"}",
+        "legendFormat": "{{alertname}} | {{service}} | severity={{severity}}"
+      }],
+      "options": {
+        "showHeader": true,
+        "footer": { "show": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "custom": { "align": "left", "cellOptions": { "type": "auto" } },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red", "value": null }
+          ]}
+        }, "overrides": []
+      }
+    }
+
+  ,
+
+    { "id": 13, "type": "row", "title": "🌐  Service Dependency Tree", "collapsed": false,
+      "gridPos": { "x": 0, "y": 39, "w": 24, "h": 1 }, "panels": [] },
+
+    {
+      "id": 14, "type": "stat",
+      "title": "service1  —  API Gateway  (entry point)",
+      "description": "Top-level service. Depends on both service2 (internal) and service3 (external).",
+      "gridPos": { "x": 6, "y": 40, "w": 12, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "instant": true, "expr": "up{job=\"service1\"}", "legendFormat": "service1" }],
+      "options": {
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{ "type": "value", "options": {
+            "0": { "color": "red",   "text": "❌  DOWN", "index": 0 },
+            "1": { "color": "green", "text": "✅  UP",   "index": 1 }
+          }}],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 15, "type": "text", "title": "", "transparent": true,
+      "gridPos": { "x": 0, "y": 44, "w": 24, "h": 3 },
+      "options": {
+        "mode": "markdown",
+        "content": "| ↙ &nbsp; **calls** &nbsp;&nbsp; (internal — Prometheus `/metrics` scrape) | (external — Blackbox HTTP probe) &nbsp;&nbsp; **calls** &nbsp; ↘ |\n|:---|---:|\n| 📦 service2 — Node.js prom-client; `/api/orders` + `/api/users` features | 🌐 service3 — third-party, no `/metrics`; probed via Blackbox Exporter |\n\n> **Also:** service1 `/api/reports` feature calls **service4 🐍 Python** → which calls **service5 ☕ Spring Boot** (3-level chain). See *🔬 Feature-Level Dependency Tree* and *📡 Python & Spring Boot* sections below."
+      }
+    },
+
+    {
+      "id": 16, "type": "stat",
+      "title": "service2  ·  INTERNAL",
+      "description": "Monitored via Prometheus /metrics scrape — full metrics & tracing available.",
+      "gridPos": { "x": 0, "y": 47, "w": 11, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "instant": true, "expr": "up{job=\"service2\"}", "legendFormat": "service2" }],
+      "options": {
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{ "type": "value", "options": {
+            "0": { "color": "red",   "text": "❌  DOWN", "index": 0 },
+            "1": { "color": "green", "text": "✅  UP",   "index": 1 }
+          }}],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 17, "type": "stat",
+      "title": "service3  ·  EXTERNAL",
+      "description": "No /metrics endpoint — monitored via Blackbox Exporter HTTP probe to /health. probe_success = 1 means UP.",
+      "gridPos": { "x": 13, "y": 47, "w": 11, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "instant": true, "expr": "probe_success{job=\"blackbox-service3\"}", "legendFormat": "service3" }],
+      "options": {
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{ "type": "value", "options": {
+            "0": { "color": "red",   "text": "❌  DOWN  (probe failed)", "index": 0 },
+            "1": { "color": "green", "text": "✅  UP    (probe ok)",     "index": 1 }
+          }}],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 18, "type": "gauge",
+      "title": "service1 → service2  downstream success %",
+      "gridPos": { "x": 0, "y": 51, "w": 11, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A",
+        "expr": "sum(rate(downstream_calls_total{source=\"service1\",target=\"service2\",status=\"success\"}[2m])) / sum(rate(downstream_calls_total{source=\"service1\",target=\"service2\"}[2m])) * 100",
+        "legendFormat": "service1 → service2"
+      }],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "orientation": "auto", "showThresholdLabels": true, "showThresholdMarkers": true,
+        "minVizHeight": 75, "minVizWidth": 75
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100, "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",    "value": null },
+            { "color": "yellow", "value": 60   },
+            { "color": "green",  "value": 80   }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 19, "type": "gauge",
+      "title": "service1 → service3  downstream success %",
+      "gridPos": { "x": 13, "y": 51, "w": 11, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A",
+        "expr": "sum(rate(downstream_calls_total{source=\"service1\",target=\"service3\",status=\"success\"}[2m])) / sum(rate(downstream_calls_total{source=\"service1\",target=\"service3\"}[2m])) * 100",
+        "legendFormat": "service1 → service3"
+      }],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "orientation": "auto", "showThresholdLabels": true, "showThresholdMarkers": true,
+        "minVizHeight": 75, "minVizWidth": 75
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100, "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",    "value": null },
+            { "color": "yellow", "value": 60   },
+            { "color": "green",  "value": 80   }
+          ]}
+        }, "overrides": []
+      }
+    },
+
+    { "id": 20, "type": "row", "title": "🔬  Feature-Level Dependency Tree", "collapsed": false,
+      "gridPos": { "x": 0, "y": 57, "w": 24, "h": 1 }, "panels": [] },
+
+    {
+      "id": 21,
+      "type": "nodeGraph",
+      "title": "Feature Dependency Graph  ·  ✅ UP (>80%)  ·  ⚠️ DEGRADED (60-80%)  ·  ❌ DOWN (<60%)",
+      "description": "Nodes: service1 → feature nodes → downstream services → service5 (Spring Boot). Node colour AND text label reflect last-15s sliding-window health. All nodes are live — service/feature nodes turn red and show ❌ DOWN when their error rate crosses 60%.",
+      "gridPos": { "x": 0, "y": 58, "w": 24, "h": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "min by (id, title, subtitle) (service_graph_node)",
+          "instant": true,
+          "format": "table",
+          "legendFormat": ""
+        },
+        {
+          "refId": "B",
+          "expr": "max by (id, source, target) (service_graph_edge)",
+          "instant": true,
+          "format": "table",
+          "legendFormat": ""
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true }
+          }
+        }
+      ],
+      "options": {
+        "nodes": { "mainStatUnit": "short", "arcs": [] },
+        "edges": {}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",    "value": null },
+            { "color": "yellow", "value": 0.6  },
+            { "color": "green",  "value": 0.8  }
+          ]},
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 0, "to": 0.5999,
+                "result": { "text": "❌  DOWN", "index": 0 }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.6, "to": 0.7999,
+                "result": { "text": "⚠️  DEGRADED", "index": 1 }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.8, "to": 1.001,
+                "result": { "text": "✅  UP", "index": 2 }
+              }
+            }
+          ],
+          "unit": "short",
+          "decimals": 2
+        },
+        "overrides": []
+      }
+    },
+
+    {
+      "id": 22,
+      "type": "table",
+      "title": "📋 Feature Health Breakdown  —  service1 features × downstream targets",
+      "description": "Success rate per (feature, downstream target) pair over the last 2 min. Red < 60%  ·  Yellow 60-80%  ·  Green > 80%",
+      "gridPos": { "x": 0, "y": 72, "w": 24, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A",
+        "expr": "sum by (feature, target) (rate(feature_calls_total{service=\"service1\",status=\"success\"}[2m])) / sum by (feature, target) (rate(feature_calls_total{service=\"service1\"}[2m])) * 100",
+        "instant": true,
+        "format": "table",
+        "legendFormat": ""
+      }],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": { "Time": true, "__name__": true },
+            "renameByName": {
+              "feature": "Feature  (service1)",
+              "target":  "Downstream Target",
+              "Value":   "Success Rate %"
+            },
+            "indexByName": { "feature": 0, "target": 1, "Value": 2 }
+          }
+        }
+      ],
+      "options": { "showHeader": true, "footer": { "show": false } },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",    "value": null },
+            { "color": "yellow", "value": 60   },
+            { "color": "green",  "value": 80   }
+          ]},
+          "unit": "percent", "decimals": 1,
+          "custom": { "align": "left", "cellOptions": { "type": "color-background" } }
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Feature  (service1)" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "auto" } },
+              { "id": "custom.width", "value": 220 }
+            ]},
+          { "matcher": { "id": "byName", "options": "Downstream Target" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "auto" } },
+              { "id": "custom.width", "value": 220 }
+            ]}
+        ]
+      }
+    }
+
+  ,
+
+    { "id": 23, "type": "row",
+      "title": "📡  Python & Spring Boot — service4 → service5 chain",
+      "collapsed": false,
+      "gridPos": { "x": 0, "y": 80, "w": 24, "h": 1 }, "panels": [] },
+
+    {
+      "id": 24, "type": "stat",
+      "title": "service4  ·  🐍 Python (FastAPI)  ·  INTERNAL",
+      "description": "Prometheus /metrics scrape — prometheus_client library. Called by service1 /api/reports feature.",
+      "gridPos": { "x": 0, "y": 81, "w": 12, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "instant": true, "expr": "up{job=\"service4\"}", "legendFormat": "service4" }],
+      "options": {
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{ "type": "value", "options": {
+            "0": { "color": "red",   "text": "❌  DOWN", "index": 0 },
+            "1": { "color": "green", "text": "✅  UP",   "index": 1 }
+          }}],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 25, "type": "stat",
+      "title": "service5  ·  ☕ Java (Spring Boot)  ·  INTERNAL",
+      "description": "Prometheus via /actuator/prometheus (Micrometer). Also emits http_requests_total via MetricsConfig interceptor. Called by service4.",
+      "gridPos": { "x": 12, "y": 81, "w": 12, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "instant": true, "expr": "up{job=\"service5\"}", "legendFormat": "service5" }],
+      "options": {
+        "colorMode": "background", "graphMode": "none", "justifyMode": "center", "textMode": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [{ "type": "value", "options": {
+            "0": { "color": "red",   "text": "❌  DOWN", "index": 0 },
+            "1": { "color": "green", "text": "✅  UP",   "index": 1 }
+          }}],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }]}
+        }, "overrides": []
+      }
+    },
+
+    {
+      "id": 26, "type": "gauge",
+      "title": "service4 (Python) → service5 (Spring Boot)  downstream success %",
+      "description": "Downstream calls tracked by service4 Python using prometheus_client Counter.",
+      "gridPos": { "x": 6, "y": 85, "w": 12, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{
+        "refId": "A",
+        "expr": "sum(rate(downstream_calls_total{source=\"service4\",target=\"service5\",status=\"success\"}[2m])) / sum(rate(downstream_calls_total{source=\"service4\",target=\"service5\"}[2m])) * 100",
+        "legendFormat": "service4 → service5"
+      }],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "orientation": "auto", "showThresholdLabels": true, "showThresholdMarkers": true,
+        "minVizHeight": 75, "minVizWidth": 75
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100, "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red",    "value": null },
+            { "color": "yellow", "value": 60   },
+            { "color": "green",  "value": 80   }
+          ]}
+        }, "overrides": []
+      }
+    }
+
+  ]
+}
+
+
+
+
+
+
+
+

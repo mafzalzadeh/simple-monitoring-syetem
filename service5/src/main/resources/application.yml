@@ -1,0 +1,23 @@
+server:
+  port: 3005
+
+spring:
+  application:
+    name: service5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus, metrics, info
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      # "service" tag added to every Micrometer metric → appears in Prometheus
+      service: service5
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+

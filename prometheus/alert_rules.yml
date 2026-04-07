@@ -1,0 +1,79 @@
+groups:
+  - name: microservices
+    interval: 15s
+    rules:
+
+      # ── 1. Service is completely unreachable ───────────────────────────────
+      - alert: ServiceDown
+        expr: up == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "🔴 {{ $labels.job }} is DOWN"
+          description: "Prometheus cannot scrape {{ $labels.job }}. The service has been unreachable for >20 s."
+
+      # ── 2. Error rate exceeds the 60 % (≈ 3-of-5) threshold ──────────────
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum by (service) (rate(http_requests_total{status_code=~"5.."}[2m]))
+            /
+            sum by (service) (rate(http_requests_total[2m]))
+          ) > 0.60
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "🚨 High error rate on {{ $labels.service }}"
+          description: >
+            {{ $labels.service }} error rate is {{ humanizePercentage $value }}
+            — above the 60% alert threshold. This means roughly 3 in every 5 requests are failing.
+
+      # ── 3. Warning: error rate climbing toward threshold ──────────────────
+      - alert: ElevatedErrorRate
+        expr: |
+          (
+            sum by (service) (rate(http_requests_total{status_code=~"5.."}[2m]))
+            /
+            sum by (service) (rate(http_requests_total[2m]))
+          ) > 0.35
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "⚠️  Elevated error rate on {{ $labels.service }}"
+          description: >
+            {{ $labels.service }} error rate is {{ humanizePercentage $value }}
+            — approaching the 60% critical threshold.
+
+      # ── 4. Downstream success rate dropping ───────────────────────────────
+      - alert: DownstreamDegraded
+        expr: |
+          (
+            sum by (target) (rate(downstream_calls_total{source="service1",status="error"}[2m]))
+            /
+            sum by (target) (rate(downstream_calls_total{source="service1"}[2m]))
+          ) > 0.50
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "⚠️  service1 → {{ $labels.target }} downstream degraded"
+          description: >
+            More than 50% of downstream calls from service1 to {{ $labels.target }} are failing.
+
+      # ── 5. External service (service3) unreachable via Blackbox probe ─────
+      - alert: ExternalServiceDown
+        expr: probe_success{job="blackbox-service3"} == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "🔴 service3 (external) is unreachable"
+          description: >
+            Blackbox HTTP probe to service3 /health returned a non-2xx response or timed out.
+            The external downstream dependency of service1 is DOWN.
+
+
+

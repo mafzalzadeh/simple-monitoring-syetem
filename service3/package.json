@@ -1,0 +1,11 @@
+{
+  "name": "service3",
+  "version": "1.0.0",
+  "description": "Simulated external service — no Prometheus metrics endpoint",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}
+
